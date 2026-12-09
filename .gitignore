@@ -1,0 +1,21 @@
+# secrets
+.env
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# generated - rebuilt by `python -m scripts.build_index`
+data/index/
+data/crops/
+
+# local tooling
+.claude/
+.vscode/
+.idea/
+
+# eval scratch
+eval/_log_*.txt
+eval/results_*_partial.*

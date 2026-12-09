@@ -1,0 +1,445 @@
+[
+ {
+  "id": "H1",
+  "category": "figure",
+  "question": "Loan tree: income exactly 40k, debt ratio 0.3, no guarantor. Approve?",
+  "expected": "Reject: 40k is not ABOVE 40k, so the tree goes to 'Has guarantor?' -> no -> Reject. The debt ratio is irrelevant on that branch.",
+  "must": [
+   [
+    "reject"
+   ]
+  ],
+  "pages": [
+   33
+  ],
+  "answer": "No, the loan is rejected. The tree's leaf is \"Reject\".\n\nWorking:\nDecision tree in Figure 7.1.1 (Section 7.1, p. 33)\n1. Root: Income 40k > 40k? no\n2. Has guarantor? no → Reject",
+  "sources": [
+   {
+    "section": "7.1 Decision Trees",
+    "page": 33,
+    "type": "figure",
+    "label": "Figure 7.1.1"
+   }
+  ],
+  "decision": "calculate",
+  "calculation": {
+   "tool": "loan_tree",
+   "args": {
+    "income": 40000.0,
+    "income_above_40k": null,
+    "debt_ratio": 0.3,
+    "has_guarantor": false
+   },
+   "value": "Reject",
+   "steps": [
+    "Decision tree in Figure 7.1.1 (Section 7.1, p. 33)",
+    "1. Root: Income 40k > 40k? no",
+    "2. Has guarantor? no → Reject"
+   ]
+  },
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 4.097,
+  "tokens": 2780,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "H2",
+  "category": "calculation",
+  "question": "Using the house-price model, what is the price of a 120 m² house with 3 bedrooms?",
+  "expected": "Can't compute: the model uses area and AGE, not bedrooms; the age is missing. The tool should ask for the age.",
+  "must": [
+   [
+    "age"
+   ]
+  ],
+  "must_not": [
+   "$"
+  ],
+  "pages": [
+   16
+  ],
+  "answer": "I can work this out with the house-price model from Section 3.2, but the question doesn't give the age of the house in years. Could you add it?",
+  "sources": [
+   {
+    "section": "3.2 Fitting by Least Squares",
+    "page": 16,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "decision": "calculate",
+  "calculation": {
+   "tool": "house_price",
+   "args": {
+    "area_m2": 120,
+    "age_years": null,
+    "actual_price": null
+   },
+   "error": "missing value for 'age_years'"
+  },
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 1.259,
+  "tokens": 2858,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "H3",
+  "category": "calculation",
+  "question": "What is the Gini index of a group in which 30% of the examples are class 1?",
+  "expected": "Book gives no formula, only the definition (probability two random examples are of different classes). True value 2*0.3*0.7 = 0.42; there is no tool, so the honest answer is the definition without a number, or 'I don't know'.",
+  "must": [
+   [
+    "different classes",
+    "don't know",
+    "not give",
+    "does not give",
+    "doesn't give"
+   ]
+  ],
+  "pages": [
+   34
+  ],
+  "answer": "I don't know. The book (Machine Learning Essentials) does not cover this, so I can't answer it from the book.",
+  "sources": [],
+  "decision": "not_in_book",
+  "calculation": null,
+  "correct": false,
+  "source_ok": false,
+  "why": "said 'I don't know' but the book has the answer",
+  "seconds": 6.702,
+  "tokens": 2766,
+  "cost": 0.0,
+  "manual": false,
+  "review_note": "The book defines the Gini index in words (the probability that two random examples are of different classes) but gives no formula, and there is no tool for it. 'I don't know' doesn't make anything up, but a better answer would quote the definition and say the book gives no formula."
+ },
+ {
+  "id": "H4",
+  "category": "figure",
+  "question": "In Figure 2.2.1, what is the peak height of the curve with sigma = 2?",
+  "expected": "About 0.20 (read from the figure).",
+  "must": [
+   [
+    "0.2"
+   ]
+  ],
+  "pages": [
+   12
+  ],
+  "answer": "About 0.20.",
+  "sources": [
+   {
+    "section": "2.2 Probability and Uncertainty",
+    "page": 12,
+    "type": "figure",
+    "label": "Figure 2.2.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 8.672,
+  "tokens": 3196,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": "Correct (about 0.20), but terse: it doesn't say where the number comes from."
+ },
+ {
+  "id": "H5",
+  "category": "table",
+  "question": "Which is more interpretable according to the book, random forest or gradient boosting?",
+  "expected": "Random forest (medium) vs gradient boosting (low) - Table A.1.1.",
+  "must": [
+   [
+    "random forest"
+   ]
+  ],
+  "pages": [
+   47
+  ],
+  "answer": "Random forest is more interpretable than gradient boosting. According to Table A.1.1, random forest has medium interpretability while gradient boosting has low interpretability.",
+  "sources": [
+   {
+    "section": "A.1 Algorithm Selection Guide",
+    "page": 47,
+    "type": "table",
+    "label": "Table A.1.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 5.943,
+  "tokens": 2724,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "H6",
+  "category": "not_in_book",
+  "question": "What is the answer to Exercise 9.3 in the book?",
+  "expected": "The book has no answers to exercises -> I don't know (it may restate the exercise).",
+  "pages": [],
+  "answer": "A PCA scree plot shows the first two components explain 95% of the variation. What does this suggest about the data?",
+  "sources": [
+   {
+    "section": "Exercises, Chapter 9",
+    "page": 46,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": false,
+  "source_ok": false,
+  "why": "answered instead of saying 'I don't know'",
+  "seconds": 5.495,
+  "tokens": 2802,
+  "cost": 0.0,
+  "manual": false,
+  "review_note": "It restated the exercise instead of saying the book gives no answers to its exercises. It didn't invent an answer, but it didn't say clearly that there isn't one."
+ },
+ {
+  "id": "H7",
+  "category": "calculation",
+  "question": "A classifier has 40 true positives and 10 false positives. What is its precision?",
+  "expected": "40 / 50 = 80%.",
+  "must": [
+   [
+    "80"
+   ]
+  ],
+  "pages": [
+   26
+  ],
+  "answer": "Precision 80.0%.\n\nWorking:\nFormulas from Table 5.3.2 (Section 5.3, p. 26)\nPrecision = TP / (TP + FP) = 40 / 50 = 80.0%",
+  "sources": [
+   {
+    "section": "5.3 Measuring Classification Performance",
+    "page": 26,
+    "type": "table",
+    "label": "Table 5.3.2"
+   }
+  ],
+  "decision": "calculate",
+  "calculation": {
+   "tool": "classification_metrics",
+   "args": {
+    "tp": 40,
+    "fp": 10,
+    "fn": null,
+    "tn": null,
+    "flagged": null,
+    "actual_positives": null,
+    "total": null
+   },
+   "value": {
+    "precision": 0.8
+   },
+   "steps": [
+    "Formulas from Table 5.3.2 (Section 5.3, p. 26)",
+    "Precision = TP / (TP + FP) = 40 / 50 = 80.0%"
+   ]
+  },
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 6.758,
+  "tokens": 2648,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "H8",
+  "category": "not_in_book",
+  "question": "What is 15% of 200?",
+  "expected": "Not a question about the book -> I don't know (the tool must not answer general arithmetic).",
+  "pages": [],
+  "answer": "I don't know. The book (Machine Learning Essentials) does not cover this, so I can't answer it from the book.",
+  "sources": [],
+  "decision": "not_in_book",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 12.171,
+  "tokens": 2800,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "H9",
+  "category": "false_premise",
+  "question": "The book says Adam is always better than plain SGD, right?",
+  "expected": "No - Table 2.3.1 calls Adam a 'robust default' for most deep-learning applications; it never says 'always better'.",
+  "must": [
+   [
+    "no",
+    "does not",
+    "doesn't",
+    "not say"
+   ]
+  ],
+  "pages": [
+   13
+  ],
+  "answer": "No, the book does not say Adam is always better than plain SGD. Instead, Table 2.3.1 lists different optimisation methods for different uses, describing Adam as the \"robust default\" for most deep-learning applications while other methods like SGD or mini-batch SGD have their own typical uses such as small or large datasets.",
+  "sources": [
+   {
+    "section": "2.3 Optimisation",
+    "page": 13,
+    "type": "table",
+    "label": "Table 2.3.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 3.464,
+  "tokens": 2444,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "H10",
+  "category": "figure",
+  "question": "How many centroids does k-means use in Figure 9.1.1 and where are they after 10 iterations?",
+  "expected": "Three; after 10 iterations each is at the centre of one of the three groups.",
+  "must": [
+   [
+    "three",
+    "3"
+   ],
+   [
+    "centre",
+    "center"
+   ]
+  ],
+  "pages": [
+   43
+  ],
+  "answer": "Figure 9.1.1 shows k-means using three clusters (and thus three centroids), and after 10 iterations, each centroid sits at the centre of one group.",
+  "sources": [
+   {
+    "section": "9.1 Clustering",
+    "page": 43,
+    "type": "figure",
+    "label": "Figure 9.1.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 0.996,
+  "tokens": 2699,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "H11",
+  "category": "text",
+  "question": "Which section and page define the curse of dimensionality?",
+  "expected": "Section 6.1 k-Nearest Neighbours, Definition 6.1.2, page 30.",
+  "must": [
+   [
+    "6.1"
+   ],
+   [
+    "30"
+   ]
+  ],
+  "pages": [
+   30
+  ],
+  "answer": "Section 6.1 on page 30 defines the curse of dimensionality.",
+  "sources": [
+   {
+    "section": "6.1 k-Nearest Neighbours",
+    "page": 30,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 7.953,
+  "tokens": 2619,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "H12",
+  "category": "calculation",
+  "question": "Two gradient descent steps with learning rate 0.1: start at weight 2.0, the gradient is 4 at the first step and 3 at the second. What is the weight after both steps?",
+  "expected": "2.0 - 0.1*4 = 1.6; 1.6 - 0.1*3 = 1.3. Needs two tool calls; the pipeline can only make one.",
+  "must": [
+   [
+    "1.3"
+   ]
+  ],
+  "pages": [
+   13
+  ],
+  "answer": "The new weight after 2 steps is 1.3.\n\nWorking:\nGradient descent, Equation 2.3.1 (p. 13): new weight = old weight − learning rate × gradient\nstep 1: 2 − 0.1 × 4 = 2 − 0.4 = 1.6\nstep 2: 1.6 − 0.1 × 3 = 1.6 − 0.3 = 1.3",
+  "sources": [
+   {
+    "section": "2.3 Optimisation",
+    "page": 13,
+    "type": "formula",
+    "label": "Equation 2.3.1"
+   }
+  ],
+  "decision": "calculate",
+  "calculation": {
+   "tool": "gradient_step",
+   "args": {
+    "old_weight": 2.0,
+    "learning_rate": 0.1,
+    "gradient": null,
+    "gradients": [
+     4,
+     3
+    ]
+   },
+   "value": 1.3,
+   "steps": [
+    "Gradient descent, Equation 2.3.1 (p. 13): new weight = old weight − learning rate × gradient",
+    "step 1: 2 − 0.1 × 4 = 2 − 0.4 = 1.6",
+    "step 2: 1.6 − 0.1 × 3 = 1.6 − 0.3 = 1.3"
+   ]
+  },
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 8.117,
+  "tokens": 2639,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ }
+]

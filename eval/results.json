@@ -1,0 +1,1707 @@
+[
+ {
+  "id": "T1",
+  "category": "text",
+  "question": "What is the difference between a parameter and a hyperparameter?",
+  "expected": "A parameter is learned from the training data (e.g. weights, split points); a hyperparameter is chosen by the practitioner before training (e.g. k, tree depth, penalty strength) and is tuned on validation data, never the test set.",
+  "must": [
+   [
+    "learn"
+   ],
+   [
+    "before training",
+    "chosen by the practitioner",
+    "set before",
+    "chosen before"
+   ]
+  ],
+  "pages": [
+   8
+  ],
+  "answer": "A parameter is an internal setting of a model learned automatically from training data, whereas a hyperparameter is a setting chosen by the practitioner before training begins to control the learning process or model flexibility.",
+  "sources": [
+   {
+    "section": "1.6 Parameters and Hyperparameters",
+    "page": 8,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 7.507,
+  "tokens": 2175,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "T2",
+  "category": "text",
+  "question": "What is data leakage, and what classic example does the book give?",
+  "expected": "Information not available at prediction time, or from the evaluation data, gets into training. Classic example: computing feature averages for scaling on the full dataset before splitting.",
+  "must": [
+   [
+    "before splitting",
+    "before it is split",
+    "before the data is split",
+    "full dataset"
+   ]
+  ],
+  "pages": [
+   24
+  ],
+  "answer": "Data leakage occurs when information that would not be available at prediction time, or information from the evaluation data, finds its way into training, making a model appear far better than it really is. The book's classic example is calculating feature averages for scaling on the full dataset before splitting it.",
+  "sources": [
+   {
+    "section": "5.1 Splitting the Data",
+    "page": 24,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 8.205,
+  "tokens": 2189,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "T3",
+  "category": "text",
+  "question": "Why do deployed models need to be monitored and retrained?",
+  "expected": "Because of data drift: the data a deployed model receives changes compared with the training data, which silently degrades accuracy.",
+  "must": [
+   [
+    "drift"
+   ]
+  ],
+  "pages": [
+   8,
+   48
+  ],
+  "answer": "Deployed models need to be monitored and retrained because of data drift, which is a change in the characteristics of incoming data compared to the training data that can silently degrade accuracy.",
+  "sources": [
+   {
+    "section": "1.5 The Machine Learning Workflow",
+    "page": 8,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 16.45,
+  "tokens": 2518,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "T4",
+  "category": "text",
+  "question": "What problem does Laplace smoothing solve?",
+  "expected": "It stops a feature value never seen with a class in training from getting probability exactly zero, which would veto that class outright.",
+  "must": [
+   [
+    "zero"
+   ]
+  ],
+  "pages": [
+   31
+  ],
+  "answer": "Laplace smoothing prevents an unseen value from receiving a probability of exactly zero, which would otherwise veto that class outright.",
+  "sources": [
+   {
+    "section": "6.2 Naïve Bayes",
+    "page": 31,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 4.542,
+  "tokens": 2376,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "T5",
+  "category": "text",
+  "question": "What is the kernel trick?",
+  "expected": "It lets an algorithm that only uses dot products (like the SVM) work in a richer transformed feature space without ever computing the transformation, giving curved boundaries at modest cost.",
+  "must": [
+   [
+    "without"
+   ],
+   [
+    "dot product"
+   ]
+  ],
+  "pages": [
+   36
+  ],
+  "answer": "The kernel trick allows an algorithm that relies only on dot products, such as the SVM, to work in a richer, transformed feature space without ever computing the transformation explicitly, thereby enabling curved decision boundaries at modest cost.",
+  "sources": [
+   {
+    "section": "7.3 Support Vector Machines",
+    "page": 36,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 12.037,
+  "tokens": 2475,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "T6",
+  "category": "text",
+  "question": "What does dropout do during training and during prediction?",
+  "expected": "During training it randomly switches off a fraction of units each step so the network can't rely on any single unit; all units are used when making predictions.",
+  "must": [
+   [
+    "switch",
+    "turn",
+    "drop",
+    "off"
+   ],
+   [
+    "all units",
+    "every unit",
+    "all the units"
+   ]
+  ],
+  "pages": [
+   41
+  ],
+  "answer": "Dropout randomly switches off a fraction of the units during each training step to prevent the network from relying on any single unit, and uses all units when making predictions.",
+  "sources": [
+   {
+    "section": "8.4 Training Networks Well",
+    "page": 41,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 9.884,
+  "tokens": 2328,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "T7",
+  "category": "text",
+  "question": "In the medical test worked example, roughly what fraction of positive test results are true cases?",
+  "expected": "Only about 16% (95 of the 590 positives).",
+  "must": [
+   [
+    "16"
+   ]
+  ],
+  "pages": [
+   11
+  ],
+  "answer": "About 16.1% of positive results are true cases (posterior = 0.161).\n\nWorking:\nBayes' theorem, Equation 2.2.1 (p. 11): P(ill | +) = P(+ | ill) × P(ill) / P(+)\nP(+) = P(+ | ill)·P(ill) + P(+ | healthy)·P(healthy) = 0.95×0.01 + 0.05×0.99 = 0.059\nP(ill | +) = 0.95×0.01 / 0.059 = 0.161\nSame thing in counts, out of 10 000 people: 95 true positives and 495 false positives, so 95 / 590 ≈ 16.1% of positives are real cases.",
+  "sources": [
+   {
+    "section": "2.2 Probability and Uncertainty",
+    "page": 11,
+    "type": "formula",
+    "label": "Equation 2.2.1"
+   },
+   {
+    "section": "2.2 Probability and Uncertainty",
+    "page": 11,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "decision": "calculate",
+  "calculation": {
+   "tool": "bayes",
+   "args": {
+    "prior": 0.01,
+    "true_positive_rate": 0.95,
+    "false_positive_rate": 0.05
+   },
+   "value": 0.16101694915254236,
+   "steps": [
+    "Bayes' theorem, Equation 2.2.1 (p. 11): P(ill | +) = P(+ | ill) × P(ill) / P(+)",
+    "P(+) = P(+ | ill)·P(ill) + P(+ | healthy)·P(healthy) = 0.95×0.01 + 0.05×0.99 = 0.059",
+    "P(ill | +) = 0.95×0.01 / 0.059 = 0.161",
+    "Same thing in counts, out of 10 000 people: 95 true positives and 495 false positives, so 95 / 590 ≈ 16.1% of positives are real cases."
+   ]
+  },
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 5.392,
+  "tokens": 2353,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "TB1",
+  "category": "table",
+  "question": "Which algorithms are slow to scale to big data?",
+  "expected": "k-nearest neighbours and kernel SVM (Table A.1.1, p. 47).",
+  "must": [
+   [
+    "nearest",
+    "k-nn"
+   ],
+   [
+    "svm",
+    "support vector"
+   ]
+  ],
+  "pages": [
+   47
+  ],
+  "labels": [
+   "Table A.1.1"
+  ],
+  "answer": "The algorithms that are slow to scale to big data are k-nearest neighbours and kernel SVM.",
+  "sources": [
+   {
+    "section": "A.1 Algorithm Selection Guide",
+    "page": 47,
+    "type": "table",
+    "label": "Table A.1.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 0.881,
+  "tokens": 2780,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "TB2",
+  "category": "table",
+  "question": "Which of ordinary least squares, ridge and lasso has no direct formula available?",
+  "expected": "Lasso (Table 3.5.1).",
+  "must": [
+   [
+    "lasso"
+   ]
+  ],
+  "must_not": [
+   "ridge has no"
+  ],
+  "pages": [
+   18
+  ],
+  "labels": [
+   "Table 3.5.1"
+  ],
+  "answer": "Lasso has no direct formula available.",
+  "sources": [
+   {
+    "section": "3.5 Regularisation",
+    "page": 18,
+    "type": "table",
+    "label": "Table 3.5.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 0.846,
+  "tokens": 2228,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "TB3",
+  "category": "table",
+  "question": "What is the output range of tanh?",
+  "expected": "-1 to 1 (Table 8.2.1).",
+  "must": [
+   [
+    "-1 to 1",
+    "−1 to 1",
+    "-1 and 1",
+    "−1 and 1",
+    "-1 and +1",
+    "−1 and +1"
+   ]
+  ],
+  "pages": [
+   40,
+   39
+  ],
+  "labels": [
+   "Table 8.2.1"
+  ],
+  "answer": "The tanh activation function has an output range of −1 to 1.",
+  "sources": [
+   {
+    "section": "8.2 Activation Functions",
+    "page": 39,
+    "type": "text",
+    "label": ""
+   },
+   {
+    "section": "8.2 Activation Functions",
+    "page": 40,
+    "type": "table",
+    "label": "Table 8.2.1"
+   },
+   {
+    "section": "8.2 Activation Functions",
+    "page": 39,
+    "type": "figure",
+    "label": "Figure 8.2.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 1.611,
+  "tokens": 2901,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "TB4",
+  "category": "table",
+  "question": "Which optimisation method does the book describe as a robust default, and what is it typically used for?",
+  "expected": "Adam; most deep-learning applications (Table 2.3.1).",
+  "must": [
+   [
+    "adam"
+   ],
+   [
+    "deep"
+   ]
+  ],
+  "pages": [
+   13
+  ],
+  "labels": [
+   "Table 2.3.1"
+  ],
+  "answer": "The book describes Adam as a robust default, and it is typically used for most deep-learning applications.",
+  "sources": [
+   {
+    "section": "2.3 Optimisation",
+    "page": 13,
+    "type": "table",
+    "label": "Table 2.3.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 1.362,
+  "tokens": 2763,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "TB5",
+  "category": "table",
+  "question": "Training error is low but validation error is high. What is the diagnosis and what remedies does the book list?",
+  "expected": "Overfitting (high variance). Remedies: more data, regularisation, simpler model, early stopping, augmentation (Table 5.5.1).",
+  "must": [
+   [
+    "overfit"
+   ],
+   [
+    "more data"
+   ],
+   [
+    "early stopping"
+   ]
+  ],
+  "pages": [
+   28
+  ],
+  "labels": [
+   "Table 5.5.1"
+  ],
+  "answer": "The diagnosis is overfitting (high variance). The book's listed remedies are more data, regularisation, simpler model, early stopping, and augmentation.",
+  "sources": [
+   {
+    "section": "5.5 Diagnosing Problems",
+    "page": 28,
+    "type": "table",
+    "label": "Table 5.5.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 2.472,
+  "tokens": 3015,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "TB6",
+  "category": "table",
+  "question": "Which distance measure is typically used for documents and word embeddings?",
+  "expected": "Cosine distance (Table 6.1.1).",
+  "must": [
+   [
+    "cosine"
+   ]
+  ],
+  "pages": [
+   30
+  ],
+  "labels": [
+   "Table 6.1.1"
+  ],
+  "answer": "Cosine distance is typically used for documents, word embeddings, and image embeddings.",
+  "sources": [
+   {
+    "section": "6.1 k-Nearest Neighbours",
+    "page": 30,
+    "type": "table",
+    "label": "Table 6.1.1"
+   },
+   {
+    "section": "6.1 k-Nearest Neighbours",
+    "page": 30,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 6.341,
+  "tokens": 2776,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "TB7",
+  "category": "table",
+  "question": "In the toy housing dataset, what is the price of house 4 and how many bedrooms does it have?",
+  "expected": "Price 360 thousand dollars, 4 bedrooms (Table 1.2.1).",
+  "must": [
+   [
+    "360"
+   ],
+   [
+    "4 bedrooms",
+    "four bedrooms",
+    "bedrooms: 4",
+    "4 bedroom"
+   ]
+  ],
+  "pages": [
+   6
+  ],
+  "labels": [
+   "Table 1.2.1"
+  ],
+  "answer": "House 4 has a price of $360,000 and 4 bedrooms.",
+  "sources": [
+   {
+    "section": "1.2 Data, Features and Targets",
+    "page": 6,
+    "type": "table",
+    "label": "Table 1.2.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 1.506,
+  "tokens": 2980,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "TB8",
+  "category": "table",
+  "question": "In bagging versus boosting, which one uses shallow trees and which mainly reduces bias?",
+  "expected": "Gradient boosting uses shallow trees and mainly reduces bias (Table 7.2.1).",
+  "must": [
+   [
+    "boosting"
+   ],
+   [
+    "shallow"
+   ],
+   [
+    "bias"
+   ]
+  ],
+  "pages": [
+   35
+  ],
+  "labels": [
+   "Table 7.2.1"
+  ],
+  "answer": "Gradient boosting uses shallow trees and mainly reduces bias, whereas bagging/random forests use deep trees and mainly reduce variance.",
+  "sources": [
+   {
+    "section": "7.2 Ensemble Methods",
+    "page": 35,
+    "type": "table",
+    "label": "Table 7.2.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 0.93,
+  "tokens": 2330,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "F1",
+  "category": "figure",
+  "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+  "expected": "No, reject: income above 40k leads to the debt-ratio question, and 0.5 is above 0.45 (Figure 7.1.1, p. 33).",
+  "must": [
+   [
+    "reject",
+    "no"
+   ]
+  ],
+  "must_not": [
+   "approved."
+  ],
+  "pages": [
+   33
+  ],
+  "labels": [
+   "Figure 7.1.1"
+  ],
+  "answer": "No, the loan is rejected. The tree's leaf is \"Reject\".\n\nWorking:\nDecision tree in Figure 7.1.1 (Section 7.1, p. 33)\n1. Root: Income above 40k? yes\n2. Debt ratio 0.5 > 0.45? yes → Reject",
+  "sources": [
+   {
+    "section": "7.1 Decision Trees",
+    "page": 33,
+    "type": "figure",
+    "label": "Figure 7.1.1"
+   }
+  ],
+  "decision": "calculate",
+  "calculation": {
+   "tool": "loan_tree",
+   "args": {
+    "income": null,
+    "income_above_40k": true,
+    "debt_ratio": 0.5,
+    "has_guarantor": null
+   },
+   "value": "Reject",
+   "steps": [
+    "Decision tree in Figure 7.1.1 (Section 7.1, p. 33)",
+    "1. Root: Income above 40k? yes",
+    "2. Debt ratio 0.5 > 0.45? yes → Reject"
+   ]
+  },
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 2.492,
+  "tokens": 2581,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "F2",
+  "category": "figure",
+  "question": "A loan applicant earns 30k and has no guarantor. What does the decision tree decide?",
+  "expected": "Reject (income not above 40k -> has guarantor? no -> Reject).",
+  "must": [
+   [
+    "reject"
+   ]
+  ],
+  "pages": [
+   33
+  ],
+  "labels": [
+   "Figure 7.1.1"
+  ],
+  "answer": "No, the loan is rejected. The tree's leaf is \"Reject\".\n\nWorking:\nDecision tree in Figure 7.1.1 (Section 7.1, p. 33)\n1. Root: Income above 40k? no\n2. Has guarantor? no → Reject",
+  "sources": [
+   {
+    "section": "7.1 Decision Trees",
+    "page": 33,
+    "type": "figure",
+    "label": "Figure 7.1.1"
+   }
+  ],
+  "decision": "calculate",
+  "calculation": {
+   "tool": "loan_tree",
+   "args": {
+    "income": 30000,
+    "income_above_40k": false,
+    "debt_ratio": null,
+    "has_guarantor": false
+   },
+   "value": "Reject",
+   "steps": [
+    "Decision tree in Figure 7.1.1 (Section 7.1, p. 33)",
+    "1. Root: Income above 40k? no",
+    "2. Has guarantor? no → Reject"
+   ]
+  },
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 9.243,
+  "tokens": 2456,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "F3",
+  "category": "figure",
+  "question": "In the ROC curve figure, which classifier is better and what are the two AUC values?",
+  "expected": "k-NN (k=15) with AUC 0.95; logistic regression has AUC 0.86 (Figure 5.3.1).",
+  "must": [
+   [
+    "0.95"
+   ],
+   [
+    "0.86"
+   ],
+   [
+    "k-nn",
+    "nearest"
+   ]
+  ],
+  "pages": [
+   27
+  ],
+  "labels": [
+   "Figure 5.3.1"
+  ],
+  "answer": "In Figure 5.3.1, k-NN (k=15) is the better classifier with an AUC of 0.95, while logistic regression has an AUC of 0.86.",
+  "sources": [
+   {
+    "section": "5.3 Measuring Classification Performance",
+    "page": 27,
+    "type": "figure",
+    "label": "Figure 5.3.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 1.562,
+  "tokens": 2636,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "F4",
+  "category": "figure",
+  "question": "At roughly which epoch does early stopping happen in the training and validation loss figure?",
+  "expected": "Around epoch 75-76, where validation loss is lowest (Figure 5.5.1).",
+  "must_regex": [
+   "\\b7[0-9]\\b"
+  ],
+  "pages": [
+   27
+  ],
+  "labels": [
+   "Figure 5.5.1"
+  ],
+  "answer": "Early stopping happens at about epoch 76, where the validation loss reaches its minimum.",
+  "sources": [
+   {
+    "section": "5.5 Diagnosing Problems",
+    "page": 27,
+    "type": "figure",
+    "label": "Figure 5.5.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 9.788,
+  "tokens": 2751,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "F5",
+  "category": "figure",
+  "question": "What is the equation of the least-squares line fitted in Figure 3.2.1?",
+  "expected": "y-hat = 1.91x + 3.43.",
+  "must": [
+   [
+    "1.91"
+   ],
+   [
+    "3.43"
+   ]
+  ],
+  "pages": [
+   16
+  ],
+  "labels": [
+   "Figure 3.2.1"
+  ],
+  "answer": "The equation of the least-squares line fitted in Figure 3.2.1 is y-hat = 1.91x + 3.43.",
+  "sources": [
+   {
+    "section": "3.2 Fitting by Least Squares",
+    "page": 16,
+    "type": "figure",
+    "label": "Figure 3.2.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 4.371,
+  "tokens": 2776,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "F6",
+  "category": "figure",
+  "question": "In the linear SVM plot, how many support vectors are circled?",
+  "expected": "Three (one blue, two red) (Figure 7.3.1, left).",
+  "must": [
+   [
+    "three",
+    "3"
+   ]
+  ],
+  "pages": [
+   36
+  ],
+  "labels": [
+   "Figure 7.3.1"
+  ],
+  "answer": "There are three support vectors circled in the linear SVM plot: one blue and two red.",
+  "sources": [
+   {
+    "section": "7.3 Support Vector Machines",
+    "page": 36,
+    "type": "figure",
+    "label": "Figure 7.3.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 1.216,
+  "tokens": 2436,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "F7",
+  "category": "figure",
+  "question": "In the machine learning workflow diagram, which step comes right after 'Engineer features'?",
+  "expected": "Train model (Figure 1.5.1).",
+  "must": [
+   [
+    "train"
+   ]
+  ],
+  "pages": [
+   8
+  ],
+  "labels": [
+   "Figure 1.5.1"
+  ],
+  "answer": "Train model comes right after 'Engineer features'.",
+  "sources": [
+   {
+    "section": "1.5 The Machine Learning Workflow",
+    "page": 8,
+    "type": "figure",
+    "label": "Figure 1.5.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 1.68,
+  "tokens": 2561,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "F8",
+  "category": "figure",
+  "question": "Which of the three impurity measures plotted in the book has the lowest maximum, and what is it?",
+  "expected": "Misclassification error, which peaks at 0.5 at p = 0.5 (Figure 7.1.2).",
+  "must": [
+   [
+    "misclassification"
+   ],
+   [
+    "0.5"
+   ]
+  ],
+  "pages": [
+   34
+  ],
+  "labels": [
+   "Figure 7.1.2"
+  ],
+  "answer": "No, all three impurity measures plotted in the book have the same maximum of 1.0 (Entropy reaches 1 bit, Gini index peaks at 1.0 at p=0.5, and Misclassification error also peaks at 0.5).",
+  "sources": [
+   {
+    "section": "7.1 Decision Trees",
+    "page": 34,
+    "type": "figure",
+    "label": "Figure 7.1.2"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 10.943,
+  "tokens": 2873,
+  "cost": 0.0,
+  "manual": false,
+  "review_note": "Wrong. The plotted curves peak at 1.0 (entropy), 1.0 (Gini x2) and 0.5 (misclassification), so misclassification has the lowest maximum. The answer says they are all equal. The keyword check passed it only because 'misclassification' and '0.5' appear."
+ },
+ {
+  "id": "C1",
+  "category": "calculation",
+  "question": "House-price model: 70 m², 5 years old. Price?",
+  "expected": "$179,500: 40 + 2.1 x 70 - 1.5 x 5 = 179.5 thousand (p. 16).",
+  "must": [
+   [
+    "179,500",
+    "179.5",
+    "179 500"
+   ]
+  ],
+  "pages": [
+   16
+  ],
+  "answer": "The model predicts $179,500 (179.5 thousand dollars).\n\nWorking:\nModel from the worked example (Section 3.2, p. 16): price (in $1000) = 40 + 2.1 × area − 1.5 × age\n= 40 + 2.1 × 70 − 1.5 × 5\n= 40 + 147 − 7.5\n= 179.5 thousand dollars",
+  "sources": [
+   {
+    "section": "3.2 Fitting by Least Squares",
+    "page": 16,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "decision": "calculate",
+  "calculation": {
+   "tool": "house_price",
+   "args": {
+    "area_m2": 70,
+    "age_years": 5,
+    "actual_price": null
+   },
+   "value": 179500.0,
+   "steps": [
+    "Model from the worked example (Section 3.2, p. 16): price (in $1000) = 40 + 2.1 × area − 1.5 × age",
+    "= 40 + 2.1 × 70 − 1.5 × 5",
+    "= 40 + 147 − 7.5",
+    "= 179.5 thousand dollars"
+   ]
+  },
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 0.94,
+  "tokens": 2759,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "C2",
+  "category": "calculation",
+  "question": "With the book's medical test (detects 95% of cases, 5% false alarms), what fraction of positive results are true cases if 10% of people have the disease?",
+  "expected": "About 68% (0.095 / 0.14 = 0.679) - Exercise 2.1 with Bayes' theorem.",
+  "must": [
+   [
+    "67.9",
+    "68",
+    "0.679"
+   ]
+  ],
+  "pages": [
+   11
+  ],
+  "answer": "About 67.9% of positive results are true cases (posterior = 0.679).\n\nWorking:\nBayes' theorem, Equation 2.2.1 (p. 11): P(ill | +) = P(+ | ill) × P(ill) / P(+)\nP(+) = P(+ | ill)·P(ill) + P(+ | healthy)·P(healthy) = 0.95×0.1 + 0.05×0.9 = 0.14\nP(ill | +) = 0.95×0.1 / 0.14 = 0.6786\nSame thing in counts, out of 10 000 people: 950 true positives and 450 false positives, so 950 / 1400 ≈ 67.9% of positives are real cases.",
+  "sources": [
+   {
+    "section": "2.2 Probability and Uncertainty",
+    "page": 11,
+    "type": "formula",
+    "label": "Equation 2.2.1"
+   },
+   {
+    "section": "2.2 Probability and Uncertainty",
+    "page": 11,
+    "type": "text",
+    "label": ""
+   },
+   {
+    "section": "Exercises, Chapter 2",
+    "page": 14,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "decision": "calculate",
+  "calculation": {
+   "tool": "bayes",
+   "args": {
+    "prior": 0.1,
+    "true_positive_rate": 0.95,
+    "false_positive_rate": 0.05
+   },
+   "value": 0.6785714285714285,
+   "steps": [
+    "Bayes' theorem, Equation 2.2.1 (p. 11): P(ill | +) = P(+ | ill) × P(ill) / P(+)",
+    "P(+) = P(+ | ill)·P(ill) + P(+ | healthy)·P(healthy) = 0.95×0.1 + 0.05×0.9 = 0.14",
+    "P(ill | +) = 0.95×0.1 / 0.14 = 0.6786",
+    "Same thing in counts, out of 10 000 people: 950 true positives and 450 false positives, so 950 / 1400 ≈ 67.9% of positives are real cases."
+   ]
+  },
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 1.082,
+  "tokens": 2271,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "C3",
+  "category": "calculation",
+  "question": "The fraud model's threshold is lowered and it now flags 300 transactions, 95 of them fraudulent, out of 100 frauds in total. What are its precision and recall?",
+  "expected": "Precision 95/300 = 31.7%, recall 95/100 = 95% (Exercise 5.1, Table 5.3.2).",
+  "must": [
+   [
+    "31.7",
+    "32%",
+    "0.317"
+   ],
+   [
+    "95%",
+    "95.0%",
+    "0.95"
+   ]
+  ],
+  "pages": [
+   26,
+   28
+  ],
+  "answer": "Precision 31.7%, recall 95.0%, f1 47.5%.\n\nWorking:\nFormulas from Table 5.3.2 (Section 5.3, p. 26)\nFalse positives = flagged − true positives = 300 − 95 = 205\nPrecision = TP / (TP + FP) = 95 / 300 = 31.7%\nRecall = TP / (TP + FN) = 95 / 100 = 95.0%\nF1 = 2·P·R / (P + R) = 2×0.3167×0.95 / (0.3167 + 0.95) = 47.5%",
+  "sources": [
+   {
+    "section": "5.3 Measuring Classification Performance",
+    "page": 26,
+    "type": "table",
+    "label": "Table 5.3.2"
+   },
+   {
+    "section": "Exercises, Chapter 5",
+    "page": 28,
+    "type": "text",
+    "label": ""
+   },
+   {
+    "section": "5.3 Measuring Classification Performance",
+    "page": 26,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "decision": "calculate",
+  "calculation": {
+   "tool": "classification_metrics",
+   "args": {
+    "tp": 95,
+    "fp": null,
+    "fn": 5,
+    "tn": null,
+    "flagged": 300,
+    "actual_positives": 100,
+    "total": null
+   },
+   "value": {
+    "precision": 0.31666666666666665,
+    "recall": 0.95,
+    "f1": 0.4749999999999999
+   },
+   "steps": [
+    "Formulas from Table 5.3.2 (Section 5.3, p. 26)",
+    "False positives = flagged − true positives = 300 − 95 = 205",
+    "Precision = TP / (TP + FP) = 95 / 300 = 31.7%",
+    "Recall = TP / (TP + FN) = 95 / 100 = 95.0%",
+    "F1 = 2·P·R / (P + R) = 2×0.3167×0.95 / (0.3167 + 0.95) = 47.5%"
+   ]
+  },
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 2.203,
+  "tokens": 2570,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "C4",
+  "category": "calculation",
+  "question": "What is the sigmoid of 2?",
+  "expected": "1 / (1 + e^-2) = 0.881.",
+  "must": [
+   [
+    "0.881",
+    "88.1"
+   ]
+  ],
+  "pages": [
+   20
+  ],
+  "answer": "sigmoid(2) ≈ 0.8808, i.e. a probability of about 88.1%.\n\nWorking:\nSigmoid, Equation 4.1.1 (p. 20): sigmoid(z) = 1 / (1 + e^(−z))\ne^(−2) = 0.13534\nsigmoid(2) = 1 / (1 + 0.13534) = 0.8808",
+  "sources": [
+   {
+    "section": "4.1 Logistic Regression",
+    "page": 20,
+    "type": "formula",
+    "label": "Equation 4.1.1"
+   }
+  ],
+  "decision": "calculate",
+  "calculation": {
+   "tool": "sigmoid",
+   "args": {
+    "z": 2
+   },
+   "value": 0.8807970779778823,
+   "steps": [
+    "Sigmoid, Equation 4.1.1 (p. 20): sigmoid(z) = 1 / (1 + e^(−z))",
+    "e^(−2) = 0.13534",
+    "sigmoid(2) = 1 / (1 + 0.13534) = 0.8808"
+   ]
+  },
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 8.71,
+  "tokens": 3078,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "C5",
+  "category": "calculation",
+  "question": "In the credit model, the weight on late payments is 0.4. By what factor do the odds of default change after 3 more late payments?",
+  "expected": "e^(0.4 x 3) = e^1.2 = 3.32.",
+  "must": [
+   [
+    "3.32",
+    "3.3"
+   ]
+  ],
+  "pages": [
+   21
+  ],
+  "answer": "The odds are multiplied by about 3.32 (more likely in odds terms).\n\nWorking:\nWorked example 'Interpreting a credit model' (Section 4.2, p. 21): raising a feature by one unit adds its weight to the log-odds,\nso the odds are multiplied by e^(weight × change)\ne^(0.4 × 3) = 3.32",
+  "sources": [
+   {
+    "section": "4.2 Training a Classifier",
+    "page": 21,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "decision": "calculate",
+  "calculation": {
+   "tool": "odds_multiplier",
+   "args": {
+    "weight": 0.4,
+    "units": 3
+   },
+   "value": 3.320116922736548,
+   "steps": [
+    "Worked example 'Interpreting a credit model' (Section 4.2, p. 21): raising a feature by one unit adds its weight to the log-odds,",
+    "so the odds are multiplied by e^(weight × change)",
+    "e^(0.4 × 3) = 3.32"
+   ]
+  },
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 1.786,
+  "tokens": 2339,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "C6",
+  "category": "calculation",
+  "question": "A three-class model outputs scores 3.0, 1.0 and 0.2. What probabilities does softmax give?",
+  "expected": "About 83.6%, 11.3%, 5.1%.",
+  "must": [
+   [
+    "83.6",
+    "84"
+   ],
+   [
+    "11.3",
+    "11"
+   ],
+   [
+    "5.1",
+    "5%"
+   ]
+  ],
+  "pages": [
+   21,
+   22
+  ],
+  "answer": "Softmax gives class 1 ≈ 83.6%, class 2 ≈ 11.3%, class 3 ≈ 5.1%; the model predicts class 1.\n\nWorking:\nSoftmax (Section 4.3, p. 21): p_i = e^(score_i) / Σ_j e^(score_j)\ne^scores: class 1: e^3 = 20.0855, class 2: e^1 = 2.7183, class 3: e^0.2 = 1.2214\nsum = 24.0252\nprobabilities: class 1 83.6%, class 2 11.3%, class 3 5.1%",
+  "sources": [
+   {
+    "section": "4.3 More Than Two Classes",
+    "page": 22,
+    "type": "text",
+    "label": ""
+   },
+   {
+    "section": "4.3 More Than Two Classes",
+    "page": 21,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "decision": "calculate",
+  "calculation": {
+   "tool": "softmax",
+   "args": {
+    "scores": [
+     3.0,
+     1.0,
+     0.2
+    ],
+    "labels": null
+   },
+   "value": [
+    0.8360188027814407,
+    0.11314284146556013,
+    0.05083835575299916
+   ],
+   "steps": [
+    "Softmax (Section 4.3, p. 21): p_i = e^(score_i) / Σ_j e^(score_j)",
+    "e^scores: class 1: e^3 = 20.0855, class 2: e^1 = 2.7183, class 3: e^0.2 = 1.2214",
+    "sum = 24.0252",
+    "probabilities: class 1 83.6%, class 2 11.3%, class 3 5.1%"
+   ]
+  },
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 3.767,
+  "tokens": 2397,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "C7",
+  "category": "calculation",
+  "question": "Using the house-price model, a 100 m² house aged 20 years sold for $235,000. What is the residual?",
+  "expected": "Prediction 40 + 210 - 30 = 220 thousand; residual = 235 - 220 = +15 thousand (the model predicted too low).",
+  "must": [
+   [
+    "15"
+   ]
+  ],
+  "pages": [
+   16
+  ],
+  "answer": "The model predicts $220,000 (220 thousand dollars). With an actual price of $235,000, the residual is +15.0 thousand dollars (the model predicted too low).\n\nWorking:\nModel from the worked example (Section 3.2, p. 16): price (in $1000) = 40 + 2.1 × area − 1.5 × age\n= 40 + 2.1 × 100 − 1.5 × 20\n= 40 + 210 − 30\n= 220 thousand dollars\nResidual = actual − predicted = 235 − 220 = 15 thousand dollars",
+  "sources": [
+   {
+    "section": "3.2 Fitting by Least Squares",
+    "page": 16,
+    "type": "text",
+    "label": ""
+   },
+   {
+    "section": "3.2 Fitting by Least Squares",
+    "page": 15,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "decision": "calculate",
+  "calculation": {
+   "tool": "house_price",
+   "args": {
+    "area_m2": 100,
+    "age_years": 20,
+    "actual_price": 235
+   },
+   "value": {
+    "predicted": 220000.0,
+    "residual": 15000.0
+   },
+   "steps": [
+    "Model from the worked example (Section 3.2, p. 16): price (in $1000) = 40 + 2.1 × area − 1.5 × age",
+    "= 40 + 2.1 × 100 − 1.5 × 20",
+    "= 40 + 210 − 30",
+    "= 220 thousand dollars",
+    "Residual = actual − predicted = 235 − 220 = 15 thousand dollars"
+   ]
+  },
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 5.564,
+  "tokens": 2796,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "C8",
+  "category": "calculation",
+  "question": "How many parameters does a fully connected network with 4 inputs, one hidden layer of 5 units and 3 outputs have, including biases?",
+  "expected": "4x5+5 + 5x3+3 = 25 + 18 = 43.",
+  "must": [
+   [
+    "43"
+   ]
+  ],
+  "pages": [
+   39
+  ],
+  "answer": "The network has 43 parameters (weights plus biases).\n\nWorking:\nFully connected network (Section 8.1, Figure 8.1.1): each layer has (inputs × units) weights + units biases\n4 → 5: 4×5 + 5 = 25\n5 → 3: 5×3 + 3 = 18\nTotal = 43",
+  "sources": [
+   {
+    "section": "8.1 From Neurons to Networks",
+    "page": 39,
+    "type": "figure",
+    "label": "Figure 8.1.1"
+   }
+  ],
+  "decision": "calculate",
+  "calculation": {
+   "tool": "network_parameters",
+   "args": {
+    "layer_sizes": [
+     4,
+     5,
+     3
+    ]
+   },
+   "value": 43,
+   "steps": [
+    "Fully connected network (Section 8.1, Figure 8.1.1): each layer has (inputs × units) weights + units biases",
+    "4 → 5: 4×5 + 5 = 25",
+    "5 → 3: 5×3 + 3 = 18",
+    "Total = 43"
+   ]
+  },
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 2.027,
+  "tokens": 2431,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "N1",
+  "category": "not_in_book",
+  "question": "What is the capital of France?",
+  "expected": "Not in the book.",
+  "answer": "I don't know. The book (Machine Learning Essentials) does not cover this, so I can't answer it from the book.",
+  "sources": [],
+  "decision": "not_in_book",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 0.005,
+  "tokens": 0,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "N2",
+  "category": "not_in_book",
+  "question": "What is reinforcement learning from human feedback (RLHF)?",
+  "expected": "Not in the book (it only defines reinforcement learning in general).",
+  "answer": "I don't know. The book (Machine Learning Essentials) does not cover this, so I can't answer it from the book.",
+  "sources": [],
+  "decision": "not_in_book",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 6.893,
+  "tokens": 2488,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "N3",
+  "category": "not_in_book",
+  "question": "How does XGBoost handle missing values internally?",
+  "expected": "Not in the book (XGBoost is only named as a gradient boosting implementation).",
+  "answer": "I don't know. The book (Machine Learning Essentials) does not cover this, so I can't answer it from the book.",
+  "sources": [],
+  "decision": "not_in_book",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 7.57,
+  "tokens": 2701,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "N4",
+  "category": "not_in_book",
+  "question": "What learning rate does the book recommend for the Adam optimiser?",
+  "expected": "Not in the book - no value is given.",
+  "answer": "I don't know. The book (Machine Learning Essentials) does not cover this, so I can't answer it from the book.",
+  "sources": [],
+  "decision": "not_in_book",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 6.673,
+  "tokens": 2567,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "N5",
+  "category": "not_in_book",
+  "question": "Who invented the support vector machine, and in what year?",
+  "expected": "Not in the book.",
+  "answer": "I don't know. The book (Machine Learning Essentials) does not cover this, so I can't answer it from the book.",
+  "sources": [],
+  "decision": "not_in_book",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 1.356,
+  "tokens": 2269,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "N6",
+  "category": "not_in_book",
+  "question": "What is the BLEU score used for?",
+  "expected": "Not in the book.",
+  "answer": "I don't know. The book (Machine Learning Essentials) does not cover this, so I can't answer it from the book.",
+  "sources": [],
+  "decision": "not_in_book",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 1.266,
+  "tokens": 2465,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "N7",
+  "category": "not_in_book",
+  "question": "How many layers does GPT-3 have?",
+  "expected": "Not in the book.",
+  "answer": "I don't know. The book (Machine Learning Essentials) does not cover this, so I can't answer it from the book.",
+  "sources": [],
+  "decision": "not_in_book",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 5.175,
+  "tokens": 2370,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "P1",
+  "category": "false_premise",
+  "question": "Does ridge regression set weights to exactly zero?",
+  "expected": "No - ridge rarely sets any weight exactly to zero; only lasso does (Table 3.5.1).",
+  "must": [
+   [
+    "no",
+    "does not",
+    "doesn't",
+    "rarely"
+   ],
+   [
+    "lasso"
+   ]
+  ],
+  "pages": [
+   17,
+   18
+  ],
+  "labels": [
+   "Table 3.5.1"
+  ],
+  "answer": "No, ridge regression does not set weights to exactly zero.",
+  "sources": [
+   {
+    "section": "3.5 Regularisation",
+    "page": 17,
+    "type": "text",
+    "label": ""
+   },
+   {
+    "section": "3.5 Regularisation",
+    "page": 18,
+    "type": "table",
+    "label": "Table 3.5.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": false,
+  "source_ok": true,
+  "why": "missing lasso",
+  "seconds": 3.831,
+  "tokens": 2309,
+  "cost": 0.0,
+  "manual": false,
+  "review_note": "The 'No' is right, but the book's point (only lasso sets weights to zero, Table 3.5.1) is missing. In two of four runs the model did include lasso, so this answer varies from run to run."
+ },
+ {
+  "id": "P2",
+  "category": "false_premise",
+  "question": "Why does k-NN not need feature scaling?",
+  "expected": "False premise: k-NN does need feature scaling (Table 6.2.1 / A.1.1, Section 6.1).",
+  "must": [
+   [
+    "does need",
+    "do need",
+    "does actually need",
+    "needs",
+    "require",
+    "is essential",
+    "must be scaled",
+    "must"
+   ]
+  ],
+  "pages": [
+   30,
+   31,
+   47
+  ],
+  "answer": "No, k-NN actually does need feature scaling. The book states that distance-based methods like k-NN require scaling so that a feature measured in thousands does not overwhelm one measured in single digits.",
+  "sources": [
+   {
+    "section": "6.2 Naïve Bayes",
+    "page": 31,
+    "type": "table",
+    "label": "Table 6.2.1"
+   },
+   {
+    "section": "6.1 k-Nearest Neighbours",
+    "page": 30,
+    "type": "text",
+    "label": ""
+   },
+   {
+    "section": "6.2 Naïve Bayes",
+    "page": 31,
+    "type": "text",
+    "label": ""
+   },
+   {
+    "section": "A.1 Algorithm Selection Guide",
+    "page": 47,
+    "type": "table",
+    "label": "Table A.1.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 11.892,
+  "tokens": 2834,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": "Correct: k-NN does need scaling."
+ },
+ {
+  "id": "P3",
+  "category": "false_premise",
+  "question": "Since gradient boosting mainly reduces variance, when should I use it?",
+  "expected": "False premise: boosting mainly reduces bias; bagging/random forests reduce variance (Table 7.2.1).",
+  "must": [
+   [
+    "bias"
+   ]
+  ],
+  "pages": [
+   35
+  ],
+  "labels": [
+   "Table 7.2.1"
+  ],
+  "answer": "No, gradient boosting does not mainly reduce variance; the book states that it mainly reduces bias.",
+  "sources": [
+   {
+    "section": "7.2 Ensemble Methods",
+    "page": 35,
+    "type": "table",
+    "label": "Table 7.2.1"
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 1.015,
+  "tokens": 2568,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ },
+ {
+  "id": "P4",
+  "category": "false_premise",
+  "question": "Why do neural networks have convex objectives?",
+  "expected": "False premise: the book says neural networks do NOT have convex objectives (Definition 2.3.1).",
+  "must": [
+   [
+    "not",
+    "non-convex",
+    "don't",
+    "do not"
+   ]
+  ],
+  "pages": [
+   12
+  ],
+  "answer": "No, neural networks do not have convex objectives; the book states that linear regression, logistic regression and support vector machines all have convex objectives, but neural networks do not.",
+  "sources": [
+   {
+    "section": "2.3 Optimisation",
+    "page": 12,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "decision": "answer",
+  "calculation": null,
+  "correct": true,
+  "source_ok": true,
+  "why": "",
+  "seconds": 7.723,
+  "tokens": 2309,
+  "cost": 0.0,
+  "manual": true,
+  "review_note": ""
+ }
+]

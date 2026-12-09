@@ -1,0 +1,9 @@
+.venv
+.env
+.git
+.claude
+__pycache__
+.pytest_cache
+data/index
+data/crops
+eval/results.json

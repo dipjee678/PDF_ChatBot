@@ -1,0 +1,23 @@
+{
+  "_about": "Clean, one-line versions of the book's numbered equations. PDF text extraction flattens fractions (the sigmoid comes out as 'sigmoid(z) = 1 1 + e-z'), so the readable form is stored here and shown next to the original text. Each entry is checked against the PDF page.",
+  "Equation 2.2.1": {
+    "name": "Bayes' theorem",
+    "plain": "P(hypothesis | evidence) = P(evidence | hypothesis) x P(hypothesis) / P(evidence)",
+    "calculator": "bayes"
+  },
+  "Equation 2.3.1": {
+    "name": "Gradient descent update",
+    "plain": "new weights = old weights - learning rate x gradient",
+    "calculator": "gradient_step"
+  },
+  "Equation 3.1.1": {
+    "name": "Linear model (one feature)",
+    "plain": "predicted value = intercept + weight x feature",
+    "calculator": "linear_model"
+  },
+  "Equation 4.1.1": {
+    "name": "Sigmoid function",
+    "plain": "sigmoid(z) = 1 / (1 + e^(-z))",
+    "calculator": "sigmoid"
+  }
+}

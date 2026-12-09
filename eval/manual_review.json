@@ -1,0 +1,8 @@
+{
+  "F8": {"verdict": "fail", "note": "Wrong. The plotted curves peak at 1.0 (entropy), 1.0 (Gini x2) and 0.5 (misclassification), so misclassification has the lowest maximum. The answer says they are all equal. The keyword check passed it only because 'misclassification' and '0.5' appear."},
+  "P1": {"verdict": "fail", "note": "The 'No' is right, but the book's point (only lasso sets weights to zero, Table 3.5.1) is missing. In two of four runs the model did include lasso, so this answer varies from run to run."},
+  "P2": {"verdict": "pass", "note": "Correct: k-NN does need scaling."},
+  "H3": {"verdict": "fail", "note": "The book defines the Gini index in words (the probability that two random examples are of different classes) but gives no formula, and there is no tool for it. 'I don't know' doesn't make anything up, but a better answer would quote the definition and say the book gives no formula."},
+  "H6": {"verdict": "fail", "note": "It restated the exercise instead of saying the book gives no answers to its exercises. It didn't invent an answer, but it didn't say clearly that there isn't one."},
+  "H4": {"verdict": "pass", "note": "Correct (about 0.20), but terse: it doesn't say where the number comes from."}
+}
