@@ -216,9 +216,11 @@ latency and stays inside free-tier rate limits.
 
 ### Bonus parts
 
-A web page (contents of all tables/figures, the matching table or figure
-shown next to each answer, the calculation as a worked-example box, chat
-history kept in the browser), cost and speed per question, Docker.
+A web page: a searchable list of all tables and figures, the matching table
+or figure shown next to each answer (click it to open a full-screen viewer
+with zoom), the calculation as a collapsible "Working" box, citation chips,
+chat history kept in the browser, and a layout that works on phones. Also
+cost and speed per question, and Docker.
 No streaming: answers are short and JSON-shaped, so streaming would add
 complexity for little gain.
 

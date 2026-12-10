@@ -228,4 +228,5 @@ app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 @app.get("/", include_in_schema=False)
 def home():
-    return FileResponse(STATIC / "index.html")
+    # no-cache so a changed page (and its ?v= asset links) is picked up on reload
+    return FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-cache"})
