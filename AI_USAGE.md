@@ -2,8 +2,8 @@
 
 > **Before submitting:** this file describes how the project was built in
 > the Claude Code session that produced it. If you change code, run more
-> tests, or rewrite parts yourself afterwards, update the "who wrote what"
-> section so it stays true. The task says honesty matters more than how much
+> tests, rewrite parts yourself, or record your own video afterwards, update
+> the "who wrote what" section so it stays true. The task says honesty matters more than how much
 > AI was used.
 
 ## Tools
@@ -23,9 +23,27 @@ hybrid search, the calculator tools, the prompt, the FastAPI app, the web
 page, the 54 unit tests, the 54 evaluation questions with their expected
 answers, and the first drafts of all four markdown documents.
 
-**The human side (me):** gave it the task PDF and the Drive link to the
-book, chose the LLM provider and created and set the API key, asked for an
-interface that doesn't look machine-made, and decided what to submit.
+**The human side (me).** I did not write the code. My part was the brief,
+the decisions about what to build and how it should look, and the
+submission:
+
+- **Set up the project.** Gave Claude Code the task PDF and the link to the
+  book, created the Gemini API key in Google AI Studio and put it in `.env`,
+  and created the GitHub repository the code is pushed to.
+- **Chose the LLM.** Picked Gemini on the free tier, so the chatbot costs
+  nothing to run.
+- **Set the look of the web page.** Asked for an interface that looks made
+  by a person, not a generated template. When Claude offered several design
+  directions for the redesign, I chose "clean study workspace": a calm,
+  reading-focused layout.
+- **Asked for a feature.** During the redesign I asked for tables and
+  figures to be clickable so they can be opened and looked at closely. That
+  became the full-screen zoom viewer.
+- **Decided when it was done.** Told it when to commit and push, and decided
+  what goes into the submission.
+- **Presentation.** Asked for a slide deck, presentation scripts and a demo
+  video. Claude Code made these too, including the video's narration (a
+  Windows text-to-speech voice). I present the project myself.
 
 **How the work was checked, not just generated:**
 - The extractor's output was printed and read page by page before any
