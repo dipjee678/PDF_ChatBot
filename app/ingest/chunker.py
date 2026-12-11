@@ -24,9 +24,10 @@ Rules:
 from __future__ import annotations
 
 import json
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 
 from app.config import settings
+from app.highlight import unit_marks
 from app.ingest.pdf_reader import Unit
 
 TARGET_CHARS = 900
@@ -44,6 +45,7 @@ class Chunk:
     embed_text: str         # what gets embedded / keyword-indexed
     pages: list[int]
     image: str = ""         # crop file name for the UI, if any
+    marks: list = field(default_factory=list)   # table rows / figure text lines on the image (app.highlight)
 
     def source(self) -> dict:
         return {"section": self.section, "page": self.page, "type": self.type, "label": self.label}
@@ -136,7 +138,7 @@ def build_chunks(units: list[Unit], images: dict[str, str] | None = None) -> lis
         chunks.append(Chunk(
             id=f"c{len(chunks):03d}", type=u.kind, section=u.section, page=u.page, label=u.label,
             text=text, embed_text=f"{_header(u.section, u.page, u.label)}\n{text}", pages=pages,
-            image=images.get(u.label, "")))
+            image=images.get(u.label, ""), marks=unit_marks(u)))
     flush()
     return chunks
 

@@ -42,10 +42,11 @@ LLM call at all, because the relevance gate stops it first.
   [`eval/results_hard.md`](eval/results_hard.md). The first rounds, before
   the fixes below, are kept in `eval/results_round1.json` and
   `eval/results_hard_round1.json`.
-- Separately, `pytest` runs 54 unit tests that need no LLM: extraction
+- Separately, `pytest` runs 62 unit tests that need no LLM: extraction
   (15 tables, 18 figures, rows kept together, sections right), every
-  calculator tool against numbers printed in the book, and API validation and
-  error handling.
+  calculator tool against numbers printed in the book, the highlight boxes
+  (right rows, the right leaf of the loan tree, nothing drawn for generic
+  words), and API validation and error handling.
 
 ---
 

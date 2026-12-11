@@ -20,7 +20,7 @@
 **Claude Code wrote almost all of the code and text in this repository:**
 the extractor, the table repair, the figure cropping, the chunker, the
 hybrid search, the calculator tools, the prompt, the FastAPI app, the web
-page, the 54 unit tests, the 54 evaluation questions with their expected
+page, the highlight boxes, the 62 unit tests, the 54 evaluation questions with their expected
 answers, and the first drafts of all four markdown documents.
 
 **The human side (me).** I did not write the code. My part was the brief,
@@ -38,7 +38,9 @@ submission:
   reading-focused layout.
 - **Asked for a feature.** During the redesign I asked for tables and
   figures to be clickable so they can be opened and looked at closely. That
-  became the full-screen zoom viewer.
+  became the full-screen zoom viewer. Later I asked for a box around the
+  exact part of a table or figure that an answer came from; that became the
+  highlight boxes.
 - **Decided when it was done.** Told it when to commit and push, and decided
   what goes into the submission.
 - **Presentation.** Asked for a slide deck, presentation scripts and a demo

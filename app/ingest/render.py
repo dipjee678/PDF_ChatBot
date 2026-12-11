@@ -19,10 +19,16 @@ def slug(label: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
 
 
+def crop_rect(bbox, page_rect) -> tuple:
+    """The page area a crop image shows: the unit's box plus a small margin,
+    kept on the page. Highlight boxes are measured against this same area."""
+    rect = (pymupdf.Rect(bbox) + (-6, -2, 6, 4)) & pymupdf.Rect(page_rect)
+    return tuple(rect)
+
+
 def render_region(doc: pymupdf.Document, page_no: int, bbox, out: Path, zoom: float = 2.5) -> Path:
     page = doc[page_no - 1]
-    rect = pymupdf.Rect(bbox) + (-6, -2, 6, 4)
-    rect = rect & page.rect
+    rect = pymupdf.Rect(crop_rect(bbox, page.rect))
     pix = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), clip=rect)
     out.parent.mkdir(parents=True, exist_ok=True)
     pix.save(out)

@@ -102,6 +102,18 @@ def _figure_regions(blocks, captions, body_rects, page_rect):
     return regions
 
 
+def _text_lines(page: pymupdf.Page, region) -> list[tuple[str, tuple]]:
+    """Every printed line of text inside a figure (node labels, axis titles,
+    legend entries) with its box on the page, so an answer can point at it."""
+    lines = []
+    for block in page.get_text("dict", clip=pymupdf.Rect(region))["blocks"]:
+        for line in block.get("lines", []):
+            text = re.sub(r"\s+", " ", "".join(s["text"] for s in line["spans"])).replace("\ufffd", "ï").strip()
+            if text:
+                lines.append((text, tuple(line["bbox"])))
+    return lines
+
+
 def _union(a, b) -> tuple:
     if not b:
         return tuple(a)
@@ -221,7 +233,9 @@ def read_book(path: str) -> list[Unit]:
                 units.append(Unit(
                     "table", page_no, section, text,
                     label=payload.get("label", ""), caption=payload.get("caption", ""),
-                    bbox=_union(payload["bbox"], payload.get("caption_bbox")), extra={"rows": payload["rows"], "header": payload["header"]},
+                    bbox=_union(payload["bbox"], payload.get("caption_bbox")),
+                    extra={"rows": payload["rows"], "header": payload["header"],
+                           "row_boxes": payload["row_boxes"], "page_rect": tuple(page.rect)},
                 ))
                 continue
 
@@ -235,7 +249,8 @@ def read_book(path: str) -> list[Unit]:
                     label=f"Figure {cap['caption'][1]}",
                     caption=re.sub(r"\s+", " ", cap["text"]),
                     bbox=(region[0], region[1], region[2], cap["bbox"][3]),
-                    extra={"text_in_figure": inner_text},
+                    extra={"text_in_figure": inner_text, "lines": _text_lines(page, region),
+                           "page_rect": tuple(page.rect)},
                 ))
                 continue
 

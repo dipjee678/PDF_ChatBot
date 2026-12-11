@@ -70,6 +70,11 @@ class _Embedder:
         return arr
 
 
+# Bump when what is saved changes, so an old index is rebuilt on start.
+# 2: table and figure chunks carry highlight marks.
+INDEX_FORMAT = 2
+
+
 class BookIndex:
     def __init__(self, chunks: list[Chunk], vectors: np.ndarray):
         self.chunks = chunks
@@ -86,9 +91,19 @@ class BookIndex:
         save_chunks(chunks, out_dir / "chunks.json")
         np.save(out_dir / "vectors.npy", vectors)
         (out_dir / "meta.json").write_text(json.dumps({
-            "embed_model": settings.embed_model, "chunks": len(chunks), "dim": int(vectors.shape[1]),
+            "format": INDEX_FORMAT, "embed_model": settings.embed_model, "chunks": len(chunks), "dim": int(vectors.shape[1]),
         }, indent=1))
         return cls(chunks, vectors)
+
+    @staticmethod
+    def is_current(out_dir: Path) -> bool:
+        """False when there is no saved index, or it was saved by an older
+        version (e.g. before chunks carried highlight marks): rebuild then."""
+        try:
+            meta = json.loads((out_dir / "meta.json").read_text())
+        except (OSError, ValueError):
+            return False
+        return meta.get("format") == INDEX_FORMAT
 
     @classmethod
     def load(cls, out_dir: Path) -> "BookIndex":

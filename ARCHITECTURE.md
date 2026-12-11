@@ -86,7 +86,11 @@ Machine_Learning_Essentials.pdf
 ```
 
 `POST /api/chat` runs the same pipeline and also returns the page crops,
-timings, token counts and the calculation, which the web page uses.
+timings, token counts and the calculation, which the web page uses. For a
+table or figure it also returns `marks`: boxes (as fractions of the crop)
+around the rows or labels the answer used. The LLM names them in a
+`highlights` field; `highlight.py` matches them to row and text-line
+positions stored at index time, and the page draws them over the image.
 
 ## Why it is built this way (short)
 

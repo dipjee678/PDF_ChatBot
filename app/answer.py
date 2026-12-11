@@ -43,6 +43,7 @@ Hard rules:
 4. NEVER do arithmetic yourself, not even one step to prepare a tool input - pass the raw numbers from the question. If answering needs a calculation with numbers the user gave (a prediction, probability, metric, update step, ...), choose "calculate" and pick the matching tool below. Pull the input values out of the question; use null for values the question does not give - choose "calculate" even when an input is missing, and the tool will ask for it. If the question gives inputs the book's model does not use (e.g. bedrooms for the house-price model), ignore them. If no tool fits, explain the formula from the excerpts without computing a number.
 5. Only name a table, figure or equation number if it appears in that excerpt's header line.
 6. Be direct and short: the answer first, then always one or two sentences of support from the book (the reason, the contrasting case, or the number it gives). No preamble. Do not mention "excerpts"; say "the book".
+7. In "highlights", copy the exact words of the table or figure parts your answer comes from, so they can be marked on the page: for a table, the first-column name of each row you used; for a figure, the labels printed in it that you used (for a decision tree, each node and the leaf on the path). Leave it empty when no table or figure was used.
 
 Calculator tools:
 {tools}
@@ -53,7 +54,8 @@ Reply with JSON only, in this shape:
   "answer": "the answer text (empty for calculate)",
   "used_excerpts": [numbers of the excerpts the answer relies on],
   "tool": "tool name or null",
-  "args": {{}}
+  "args": {{}},
+  "highlights": ["exact row names or figure labels used"]
 }}"""
 
 
@@ -65,6 +67,7 @@ class Result:
     hits: list[Hit] = field(default_factory=list)
     used_chunks: list = field(default_factory=list)
     calculation: dict | None = None
+    highlights: list[str] = field(default_factory=list)   # table rows / figure labels the answer used
     timings: dict = field(default_factory=dict)
     usage: dict = field(default_factory=dict)
 
@@ -143,6 +146,9 @@ class Answerer:
         used = [hits[i].chunk for i in used_idx]
 
         result = Result("", [], decision, hits, used)
+        raw_hl = data.get("highlights")
+        if isinstance(raw_hl, list):
+            result.highlights = [str(x).strip()[:100] for x in raw_hl if isinstance(x, (str, int, float)) and str(x).strip()][:12]
         if decision == "calculate" and data.get("tool") in TOOLS:
             tool = TOOLS[data["tool"]]
             args = data.get("args") or {}

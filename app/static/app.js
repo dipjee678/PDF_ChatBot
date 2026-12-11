@@ -104,6 +104,28 @@ function sameSource(a, b) {
   return a && b && a.page === b.page && (a.label || "") === (b.label || "") && a.section === b.section;
 }
 
+// Boxes over the part of a table or figure that the answer came from.
+// Each mark is [x0, y0, x1, y1] as fractions of the image, so it fits any size.
+function marksHtml(marks) {
+  if (!marks || !marks.length) return "";
+  const pct = (v) => `${(Math.min(1, Math.max(0, v)) * 100).toFixed(2)}%`;
+  // the label goes on the topmost box, so it never sits on top of another box
+  const top = marks.reduce((best, m, i) => (m[1] < marks[best][1] ? i : best), 0);
+  const boxes = marks.map(([x0, y0, x1, y1], i) => {
+    const l = x0 - 0.006, t = y0 - 0.008, r = x1 + 0.006, b = y1 + 0.008;
+    const tag = i === top ? `<span class="hl-tag${t < 0.12 ? " below" : ""}">Used in the answer</span>` : "";
+    return `<span class="hl" style="left:${pct(l)};top:${pct(t)};width:${pct(r - l)};height:${pct(b - t)}">${tag}</span>`;
+  });
+  return `<span class="hl-layer" aria-hidden="true">${boxes.join("")}</span>`;
+}
+
+function marksNote(ev) {
+  const n = ev.marks ? ev.marks.length : 0;
+  if (!n) return "";
+  const what = ev.type === "table" ? (n === 1 ? "row" : "rows") : (n === 1 ? "label" : "labels");
+  return `<span class="ev-hl-note"><span class="hl-swatch" aria-hidden="true"></span>${n} ${what} used in the answer</span>`;
+}
+
 function showEvidence(items, active) {
   if (!items || !items.length) {
     emptyEvidence("Nothing to show", "The book doesn't answer this one, so there is no page to show.");
@@ -122,10 +144,12 @@ function showEvidence(items, active) {
       body = `<figure class="ev-figure">
                 <button type="button" class="ev-zoom" aria-label="Enlarge ${escapeHtml(label)}">
                   <img src="${escapeHtml(ev.image)}" alt="${escapeHtml(label)}, page ${ev.page} of the book" loading="lazy">
+                  ${marksHtml(ev.marks)}
                   <span class="ev-zoom-hint" aria-hidden="true">${icon("zoom-in")}Enlarge</span>
                 </button>
               </figure>
               <div class="ev-actions">
+                ${marksNote(ev)}
                 <button type="button" class="ev-enlarge">${icon("zoom-in")}Enlarge</button>
                 <a href="${escapeHtml(ev.image)}" target="_blank" rel="noopener">${icon("external")}New tab</a>
               </div>`;
@@ -154,6 +178,7 @@ function showEvidence(items, active) {
 const viewer = $("#viewer");
 const stage = $("#viewer-stage");
 const vImg = $("#viewer-img");
+const vCanvas = $("#viewer-canvas");   // the image plus its highlight boxes; this is what gets sized
 let zoom = 1;
 let fitWidth = 0;
 
@@ -166,7 +191,9 @@ function openViewer(ev) {
   $("#viewer-open").href = ev.image;
   vImg.alt = `${label}, page ${ev.page} of the book`;
   zoom = 1;
-  vImg.style.width = "0px";
+  vCanvas.querySelector(".hl-layer")?.remove();
+  vCanvas.insertAdjacentHTML("beforeend", marksHtml(ev.marks));
+  vCanvas.style.width = "0px";
   vImg.onload = measure;
   vImg.src = ev.image;
   viewer.showModal();
@@ -182,7 +209,7 @@ function measure() {
 }
 
 function applyZoom() {
-  vImg.style.width = `${Math.round(fitWidth * zoom)}px`;
+  vCanvas.style.width = `${Math.round(fitWidth * zoom)}px`;
   $("#viewer-zoom").textContent = `${Math.round(zoom * 100)}%`;
   stage.classList.toggle("pannable", stage.scrollWidth > stage.clientWidth || stage.scrollHeight > stage.clientHeight);
   $("#viewer-out").disabled = zoom <= 0.5;

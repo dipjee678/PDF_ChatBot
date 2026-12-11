@@ -26,6 +26,7 @@
   --ok: #1f7a48;
   --warn: #9a4a10;  --warn-soft: #fcf1e6;  --warn-line: #f0d2b5;
   --err: #b42318;   --err-soft: #fdeeec;   --err-line: #f4c5bf;
+  --hl: #c2410c;    --hl-fill: rgba(250, 176, 5, .16);   /* highlight boxes on tables and figures */
 
   --sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --serif: "Source Serif 4", "Iowan Old Style", Charter, Georgia, serif;
@@ -540,17 +541,45 @@ kbd {
   max-height: 300px; overflow-y: auto;
 }
 .ev-actions {
-  display: flex; justify-content: flex-end; gap: 2px;
+  display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 2px;
   padding: 6px 8px; border-top: 1px solid var(--line);
 }
 .ev-actions a, .ev-actions button {
-  display: inline-flex; align-items: center; gap: 6px;
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
   min-height: 30px; padding: 0 9px; border: 0; border-radius: 6px;
   background: none;
   font-size: 12.5px; font-weight: 500; color: var(--accent); text-decoration: none;
 }
 .ev-actions a:hover, .ev-actions button:hover { background: var(--accent-soft); }
 .ev-actions .i { width: 14px; height: 14px; }
+
+/* highlight boxes: the rows or labels an answer used */
+.hl-layer { position: absolute; inset: 0; pointer-events: none; }
+.hl {
+  position: absolute; box-sizing: border-box;
+  border: 2px solid var(--hl);
+  border-radius: 3px;
+  background: var(--hl-fill);
+}
+.ev-zoom .hl-tag { display: none; }   /* the note under the image says it; a tag would cover the row above */
+.hl-tag {
+  position: absolute; left: -2px; bottom: 100%;
+  padding: 1px 6px; border-radius: 3px 3px 3px 0;
+  background: var(--hl); color: #fff;
+  font: 600 10.5px/1.5 var(--sans); white-space: nowrap;
+}
+.hl-tag.below { bottom: auto; top: 100%; border-radius: 0 3px 3px 3px; }
+.viewer-canvas .hl { border-width: 3px; }
+.viewer-canvas .hl-tag { font-size: 12px; padding: 2px 8px; }
+.ev-hl-note {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-right: auto; padding: 4px 6px; white-space: nowrap;
+  font-size: 12.5px; color: var(--text-2);
+}
+.hl-swatch {
+  width: 12px; height: 12px; border-radius: 2px;
+  border: 2px solid var(--hl); background: var(--hl-fill);
+}
 
 .scrim {
   position: fixed; inset: 0; z-index: 25;
@@ -593,12 +622,17 @@ kbd {
   padding: 24px;
   overscroll-behavior: contain;
 }
-.viewer-stage img {
+.viewer-canvas {
+  position: relative;
   margin: auto;               /* centres when smaller, still scrolls fully when bigger */
-  flex: none; height: auto; max-width: none;
+  flex: none;
   background: #fff;
   border-radius: 4px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, .45);
+}
+.viewer-stage img {
+  display: block; width: 100%; height: auto; max-width: none;
+  border-radius: 4px;
   user-select: none; -webkit-user-drag: none;
   cursor: zoom-in;
 }

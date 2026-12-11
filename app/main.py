@@ -25,6 +25,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from app.answer import Answerer
 from app.config import ROOT, settings
+from app.highlight import find_marks
 from app.index import BookIndex
 from app.llm import LLMError, make_llm
 
@@ -52,7 +53,7 @@ def _load_index(rebuild: bool = False, pdf_path: str | None = None) -> None:
     previous index (if any) stays in service and the error is reported."""
     from scripts.build_index import build
     try:
-        if rebuild or not (settings.index_dir / "meta.json").exists():
+        if rebuild or not BookIndex.is_current(settings.index_dir):
             log.info("building index from %s", pdf_path or settings.pdf_path)
             index = build(pdf_path)
         else:
@@ -156,15 +157,20 @@ def ask(req: AskRequest):
 @app.post("/api/chat")
 def chat(req: AskRequest):
     r = _run(req.question)
-    used = []
-    for c in r.used_chunks:
-        used.append({**c.source(), "image": f"/crops/{c.image}" if c.image else "", "excerpt": c.text[:1200]})
+    # what the answer used, with boxes on the exact rows / labels (app.highlight)
+    hint = r.answer + "\n" + "\n".join((r.calculation or {}).get("steps", []))
+
+    def evidence(c):
+        return {**c.source(), "image": f"/crops/{c.image}" if c.image else "", "excerpt": c.text[:1200],
+                "marks": find_marks(c, r.highlights, hint) if c.image else []}
+
+    used = [evidence(c) for c in r.used_chunks]
     # tool-only sources (no retrieved chunk) still get a figure image if we have one
     if r.calculation:
         for s in r.sources:
             c = state.index.get(s["label"]) if s["label"] else None
             if c is not None and not any(u["label"] == s["label"] for u in used):
-                used.append({**c.source(), "image": f"/crops/{c.image}" if c.image else "", "excerpt": c.text[:1200]})
+                used.append(evidence(c))
     return {
         "answer": r.answer,
         "sources": r.sources,

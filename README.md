@@ -56,7 +56,7 @@ If you skip `build_index`, the server builds the index on its first start.
 
 **Docker:** `docker compose up --build` (reads the key from `.env`; the index is built inside the image). I checked that the pinned requirements install and the tests pass on Python 3.12, the image's version, but I have not built the image itself yet.
 
-**Tests:** `pytest` runs 54 unit tests (extraction, calculator, API) without an
+**Tests:** `pytest` runs 62 unit tests (extraction, calculator, highlight boxes, API) without an
 LLM key. `python -m eval.run_eval` runs the 42 graded questions against the
 real LLM and writes `eval/results.md`.
 
@@ -218,11 +218,31 @@ latency and stays inside free-tier rate limits.
 
 A web page: a searchable list of all tables and figures, the matching table
 or figure shown next to each answer (click it to open a full-screen viewer
-with zoom), the calculation as a collapsible "Working" box, citation chips,
+with zoom), boxes on that table or figure around the exact rows or labels
+the answer used (see below), the calculation as a collapsible "Working" box, citation chips,
 chat history kept in the browser, and a layout that works on phones. Also
 cost and speed per question, and Docker.
 No streaming: answers are short and JSON-shaped, so streaming would add
 complexity for little gain.
+
+### Highlight boxes ([`app/highlight.py`](app/highlight.py))
+
+The whole table or figure is shown, with a box around the part the answer
+came from: the k-nearest neighbours and kernel SVM rows of Table A.1.1, or
+the path through the loan tree in Figure 7.1.1.
+
+- **Index time:** every table row and every line of text inside a figure is
+  stored with its position on the crop image (as fractions, so it scales).
+  A table row that wraps onto two printed lines gets one box covering both.
+- **Answer time:** the LLM's JSON also lists `highlights`, the row names or
+  figure labels it used. These are matched to the stored rows and lines;
+  without them, row names that appear in the answer are used instead.
+- **No box rather than a wrong box:** a word found in most rows ("yes") or a
+  match on every row draws nothing. When the same label is printed twice
+  (two "Reject" leaves), the one nearest the other matched labels is used.
+
+Figures whose content is only a curve (no printed text near the answer)
+get no box; the whole figure is still shown. `POST /ask` is unchanged.
 
 ---
 
@@ -264,6 +284,7 @@ app/
   answer.py          question -> search -> one LLM call -> answer/calculation
   calculator.py      the book's formulas and models in Python
   index.py           FAISS + BM25 hybrid search
+  highlight.py       boxes on the table rows / figure labels an answer used
   llm.py             Gemini / Groq wrappers (JSON mode, timing, tokens)
   config.py          settings from .env
   ingest/
